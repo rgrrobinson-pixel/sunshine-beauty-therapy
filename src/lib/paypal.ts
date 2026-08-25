@@ -3,7 +3,7 @@
 // server-side before we record an order or issue a voucher.
 
 const PAYPAL_API_BASE =
-  process.env.PAYPAL_ENV === "live"
+  (process.env.PAYPAL_ENV ?? "").trim() === "live"
     ? "https://api-m.paypal.com"
     : "https://api-m.sandbox.paypal.com";
 
