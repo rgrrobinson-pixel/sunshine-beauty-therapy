@@ -121,9 +121,10 @@ export async function POST(req: NextRequest) {
       },
     });
   } catch (err) {
-    console.error("create-order error", err);
+    const message = err instanceof Error ? err.message : String(err);
+    console.error("create-order error", message);
     return NextResponse.json(
-      { error: "Could not start checkout. Please try again." },
+      { error: message },
       { status: 500 }
     );
   }
