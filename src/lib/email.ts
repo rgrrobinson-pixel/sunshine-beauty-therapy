@@ -14,8 +14,8 @@ export async function sendVoucherEmail(params: {
   treatmentDescription?: string;
   treatmentDuration?: string;
 }) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const fromAddress = process.env.VOUCHER_FROM_EMAIL ?? "onboarding@resend.dev";
+  const apiKey = (process.env.RESEND_API_KEY ?? "").trim();
+  const fromAddress = (process.env.VOUCHER_FROM_EMAIL ?? "onboarding@resend.dev").trim();
 
   if (!apiKey) {
     throw new Error("RESEND_API_KEY is not configured");
