@@ -3,7 +3,7 @@ import { createPayPalOrder } from "@/lib/paypal";
 import { writeClient } from "@/lib/sanityWriteClient";
 import { client as readClient } from "@/sanity/client";
 
-const MIN_VOUCHER_AMOUNT = 20;
+const MIN_VOUCHER_AMOUNT = 1;
 const MAX_VOUCHER_AMOUNT = 1000;
 
 export async function POST(req: NextRequest) {
