@@ -113,7 +113,7 @@ export default function GiftVoucherPurchase({
           </label>
           <input
             type="number"
-            min={20}
+            min={1}
             max={1000}
             step={5}
             value={amount}
