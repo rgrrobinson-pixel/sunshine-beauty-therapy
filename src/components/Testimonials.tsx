@@ -11,7 +11,7 @@ export default function Testimonials({
   reviewsUrl: string;
 }) {
   return (
-    <section id="testimonials" className="bg-sage-50 py-20 sm:py-28">
+    <section id="testimonials" className="bg-peach/45 py-20 sm:py-28">
       <div className="max-w-content mx-auto px-6">
         <div className="max-w-xl">
           <p className="eyebrow">Client Reviews</p>
@@ -22,9 +22,9 @@ export default function Testimonials({
           {testimonials.map((t) => (
             <div
               key={t._id}
-              className="rounded-2xl bg-white p-6 shadow-sm border border-sage-100"
+              className="bg-cream-50 p-6 border border-navy/20"
             >
-              <p className="text-gold tracking-widest">★★★★★</p>
+              <p className="text-sun tracking-widest" aria-label="5 stars">★★★★★</p>
               <p className="mt-4 text-sm text-ink/80 italic leading-relaxed">
                 &ldquo;{t.quote}&rdquo;
               </p>

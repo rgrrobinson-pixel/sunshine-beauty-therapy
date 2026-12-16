@@ -10,8 +10,14 @@ body {
   @apply bg-cream-100 text-ink antialiased;
 }
 
+/* Abril Fatface has a single weight; stop browsers faking bold */
+.font-display {
+  font-weight: 400 !important;
+  letter-spacing: -0.01em;
+}
+
 .eyebrow {
-  @apply text-xs sm:text-sm tracking-[0.2em] uppercase text-gold font-semibold;
+  @apply text-xs sm:text-sm tracking-[0.14em] uppercase text-sage-600 font-extrabold;
 }
 
 .section-heading {
@@ -19,17 +25,38 @@ body {
 }
 
 .btn {
-  @apply inline-flex items-center justify-center rounded-full px-7 py-3 text-sm font-semibold tracking-wide transition-colors duration-200;
+  @apply inline-flex items-center justify-center rounded-[5px] px-6 py-3 text-sm font-extrabold tracking-wide transition-colors duration-200;
 }
 
 .btn-primary {
-  @apply btn bg-sage-500 text-white hover:bg-sage-600;
+  @apply btn bg-clay text-white hover:bg-clay-dark;
+}
+
+.btn-navy {
+  @apply btn bg-navy text-cream-100 hover:bg-sage-800;
 }
 
 .btn-outline {
-  @apply btn border border-sage-500 text-sage-700 hover:bg-sage-500 hover:text-white;
+  @apply btn border border-navy text-navy bg-cream-100 hover:bg-navy hover:text-cream-100;
 }
 
 .btn-light {
-  @apply btn bg-white text-sage-700 hover:bg-cream-200;
+  @apply btn bg-cream-100 text-navy border border-navy hover:bg-cream-200;
+}
+
+/* Retro Sunshine poster frame */
+.retro-poster {
+  @apply bg-cream-50 p-4 sm:p-5;
+  border: 5px solid #885422;
+  box-shadow: 7px 8px 0 rgba(35, 57, 91, 0.13);
+  transform: rotate(2deg);
+}
+
+.sun-mark {
+  display: inline-block;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: repeating-linear-gradient(to bottom, #e9a23b 0 5px, #fbf3e8 5px 7px);
 }

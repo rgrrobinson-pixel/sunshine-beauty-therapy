@@ -102,7 +102,7 @@ export default function Skincare({
                     href={skin.dailyRoutinePdf}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#4d7355] hover:bg-[#3d5e44] text-white text-xs font-semibold px-5 py-2.5 rounded-full transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-2 bg-[#4d7355] hover:bg-[#3d5e44] text-white text-xs font-semibold px-5 py-2.5 rounded-[5px] transition-colors whitespace-nowrap"
                   >
                     Daily Routine ↓
                   </a>

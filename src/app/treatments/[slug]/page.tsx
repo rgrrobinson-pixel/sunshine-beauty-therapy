@@ -138,7 +138,7 @@ export default async function TreatmentPage({
         )}
 
         {/* Pricing + CTA */}
-        <div className="bg-[#2c4234] rounded-2xl p-8 text-white">
+        <div className="bg-navy rounded-2xl p-8 text-white">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
             <div>
               <p className="text-[#c8d8c8] text-sm uppercase tracking-widest mb-1">Treatment price</p>
@@ -154,7 +154,7 @@ export default async function TreatmentPage({
             <div className="flex flex-col sm:flex-row gap-3">
               <a
                 href={bookingUrl}
-                className="inline-flex items-center justify-center bg-[#c49a3a] hover:bg-[#b08a2c] text-white font-semibold px-7 py-3 rounded-full transition-colors text-sm"
+                className="inline-flex items-center justify-center bg-clay hover:bg-clay-dark text-white font-semibold px-7 py-3 rounded-full transition-colors text-sm"
               >
                 Book this treatment
               </a>

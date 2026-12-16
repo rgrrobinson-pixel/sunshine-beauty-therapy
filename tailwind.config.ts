@@ -9,24 +9,28 @@ const config: Config = {
     extend: {
       colors: {
         sage: {
-          50: "#f4f7f2",
-          100: "#e6ede2",
-          200: "#cdd9c6",
-          300: "#a8bd9d",
-          400: "#7f9c73",
-          500: "#5a7a5c", // brand / theme-color
-          600: "#4a6a4d",
-          700: "#3f5941",
-          800: "#334736",
-          900: "#2b3a2d",
+          50: "#f1f5ef",
+          100: "#e3ebe0",
+          200: "#c8d6c2",
+          300: "#a3baa0",
+          400: "#739571",
+          500: "#4f7356", // Retro Sunshine sage
+          600: "#44644a",
+          700: "#3a563f",
+          800: "#2f4634",
+          900: "#263a2b",
         },
         cream: {
-          50: "#fdfcf9",
-          100: "#faf8f3",
-          200: "#f3efe4",
+          50: "#fffaf2",
+          100: "#fbf3e8",
+          200: "#f3e6d3",
         },
-        ink: "#2d2b25",
-        gold: "#c9a876",
+        ink: "#23395b",
+        gold: "#e9a23b",
+        navy: "#23395b",
+        clay: { DEFAULT: "#b5543a", dark: "#9e452f" },
+        peach: "#f7d3b5",
+        sun: "#e9a23b",
       },
       fontFamily: {
         display: ["var(--font-display)", "serif"],

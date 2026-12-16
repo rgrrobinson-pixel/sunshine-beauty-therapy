@@ -17,87 +17,49 @@ export default function Hero({
   logoUrl?: string;
 }) {
   return (
-    <section className="relative">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap');
-      `}</style>
-
-      <div className="relative w-full overflow-hidden" style={{ height: "92vh", minHeight: "660px" }}>
-        <Image
-          src="/hero-bg.jpg"
-          alt="Serene spa garden sanctuary with water feature"
-          fill
-          priority
-          className="object-cover object-top"
-          style={{ filter: "brightness(1.25) saturate(1.1)" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-transparent" />
-
-        <div className="relative z-10 flex h-full flex-col px-6 text-center text-white">
-
-          {/* Text block — upper 55% */}
-          <div className="flex flex-col items-center justify-center px-6 text-center" style={{ flex: "0 0 50%" }}>
-            <h1
-              className="text-white"
-              style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
-                fontSize: "clamp(2.8rem, 6vw, 4.4rem)",
-                fontWeight: 800,
-                lineHeight: 1.1,
-                textShadow: "0 4px 20px rgba(0,0,0,0.95), 0 2px 8px rgba(0,0,0,0.9)",
-              }}
-            >
-              Sunshine Beauty Therapy
-            </h1>
-
-            {/* Subtitle — plain (not italic) */}
-            <p
-              className="mt-8 text-white"
-              style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
-                fontSize: "clamp(2rem, 4vw, 3rem)",
-                fontWeight: 700,
-                fontStyle: "normal",
-                lineHeight: 1.2,
-                textShadow: "0 3px 16px rgba(0,0,0,0.95), 0 2px 6px rgba(0,0,0,0.9)",
-                color: "#fdfcf9",
-              }}
-            >
-              Certified Organic Skincare
-            </p>
-
-            <p
-              className="mt-8 max-w-xl text-base sm:text-lg font-semibold text-white"
-              style={{ textShadow: "0 2px 10px rgba(0,0,0,0.95), 0 1px 4px rgba(0,0,0,0.9)" }}
-            >
-              {subtext}
-            </p>
-          </div>
-
-          {/* Buttons — lower 45%, pinned to very bottom */}
-          <div className="flex flex-col items-center justify-end gap-4 pb-6" style={{ flex: "0 0 50%" }}>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/book" className="btn-primary">
-                Book Your Treatment
-              </Link>
-              <a href="#services" className="btn-light">
-                Explore Treatments
-              </a>
-            </div>
-            <p
-              className="text-sm tracking-wide font-semibold text-white"
-              style={{ textShadow: "0 1px 6px rgba(0,0,0,0.9)" }}
-            >
-              ✦ 100% Organic ✦ Private &amp; One-on-One ✦ Money-Back Guarantee
-            </p>
+    <section className="relative bg-cream-100">
+      <div className="max-w-content mx-auto px-6 pt-12 pb-16 sm:pt-16 sm:pb-20 grid gap-12 md:grid-cols-[1.05fr_1fr] items-center">
+        <div>
+          <p className="eyebrow">Organic facials · Massage · Pampering</p>
+          <h1
+            className="font-display text-navy mt-4 leading-[1.03]"
+            style={{ fontSize: "clamp(2.7rem, 5.4vw, 4.9rem)" }}
+          >
+            Beauty, relaxation and skin{" "}
+            <span className="text-clay-dark">care begin here.</span>
+          </h1>
+          <p className="mt-6 max-w-lg text-lg text-navy/90 leading-relaxed">
+            {subtext}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/book" className="btn-primary">
+              Book your treatment
+            </Link>
+            <a href="#gift" className="btn-light">
+              Buy a gift voucher
+            </a>
           </div>
         </div>
+
+        <figure className="retro-poster mx-2 sm:mx-0">
+          <Image
+            src="/retro/hero.jpg"
+            alt="Retro poster of a striped sunrise over a quiet beach, with white frangipani flowers"
+            width={1400}
+            height={788}
+            priority
+            className="w-full h-auto block"
+          />
+          <figcaption className="mt-3 text-center text-xs sm:text-sm font-extrabold tracking-[0.18em] text-navy">
+            SUNSHINE COAST
+          </figcaption>
+        </figure>
       </div>
 
-      <div className="bg-white border-b border-sage-100">
-        <div className="max-w-content mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 px-6 py-8">
+      <div className="bg-sage-500 text-white">
+        <div className="max-w-content mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 px-6 py-5">
           {BADGES.map((badge) => (
-            <p key={badge} className="text-center text-sm font-medium text-sage-700">
+            <p key={badge} className="text-center text-sm font-bold">
               {badge}
             </p>
           ))}

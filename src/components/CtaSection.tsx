@@ -1,27 +1,24 @@
-import Image from "next/image";
 import Link from "next/link";
 
 export default function CtaSection({ phone, phoneHref }: { phone: string; phoneHref: string }) {
   return (
-    <section className="relative h-96 w-full overflow-hidden">
-      <Image
-        src="/treatment-room.jpg"
-        alt="Sunshine Beauty Therapy treatment room"
-        fill
-        className="object-cover"
-      />
-      <div className="absolute inset-0 bg-black/30 flex flex-col items-center justify-center px-6 text-center text-white">
-        <p className="eyebrow text-cream-100/90 text-sm sm:text-base font-bold" style={{ color: "#c9a876", textShadow: "0 2px 8px rgba(0,0,0,0.7)" }}>Ready to restore?</p>
-        <h2 className="section-heading mt-3 text-white" style={{ color: "white", textShadow: "0 2px 12px rgba(0,0,0,0.6), 0 1px 3px rgba(0,0,0,0.3)" }}>Your sanctuary awaits</h2>
-        <p className="mt-4 max-w-md text-cream-100/90" style={{ color: "#faf8f3", textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}>
-          Book online in minutes — or call Jane directly to discuss which
+    <section className="bg-clay text-white">
+      <div className="max-w-content mx-auto px-6 py-16 sm:py-20 flex flex-col items-center text-center">
+        <p className="text-xs sm:text-sm tracking-[0.14em] uppercase font-extrabold text-peach">
+          Ready to restore?
+        </p>
+        <h2 className="font-display text-4xl sm:text-5xl mt-3">
+          Time for a little sunshine?
+        </h2>
+        <p className="mt-4 max-w-md text-white/95">
+          Book online in minutes, or call Jane directly to talk about which
           treatment is right for you.
         </p>
-        <div className="mt-8 flex flex-col sm:flex-row gap-4">
-          <Link href="/book" className="btn-light">
-            Book Online
+        <div className="mt-8 flex flex-col sm:flex-row gap-3">
+          <Link href="/book" className="btn-navy">
+            Book online
           </Link>
-          <a href={phoneHref} className="btn-outline !border-white !text-white hover:!bg-white hover:!text-sage-700">
+          <a href={phoneHref} className="btn bg-cream-100 text-navy hover:bg-cream-200">
             Call {phone}
           </a>
         </div>

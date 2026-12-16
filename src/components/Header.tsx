@@ -16,12 +16,13 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-cream-100/90 backdrop-blur border-b border-sage-200">
+    <header className="sticky top-0 z-50 bg-cream-100/95 backdrop-blur border-b border-navy/20">
       <div className="max-w-content mx-auto flex items-center justify-between px-6 py-4">
         <Link
           href="#"
-          className="font-display text-xl sm:text-2xl font-semibold text-sage-800"
+          className="flex items-center gap-3 font-sans font-extrabold text-base sm:text-lg text-navy"
         >
+          <span className="sun-mark" aria-hidden="true" />
           Sunshine Beauty Therapy
         </Link>
 
@@ -30,19 +31,19 @@ export default function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-ink/80 hover:text-sage-600 transition-colors"
+              className="text-sm font-bold text-navy hover:text-clay transition-colors"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <Link href="/book" className="btn-primary hidden md:inline-flex">
+        <Link href="/book" className="btn-navy hidden md:inline-flex">
           Book Now
         </Link>
 
         <button
-          className="md:hidden text-sage-800"
+          className="md:hidden text-navy"
           aria-label="Toggle menu"
           onClick={() => setOpen((v) => !v)}
         >
@@ -58,13 +59,13 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="md:hidden bg-cream-100 border-t border-sage-200 px-6 py-4 flex flex-col gap-4">
+        <div className="md:hidden bg-cream-100 border-t border-navy/20 px-6 py-4 flex flex-col gap-4">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="text-sm font-medium text-ink/80 hover:text-sage-600"
+              className="text-sm font-bold text-navy hover:text-clay"
             >
               {link.label}
             </a>

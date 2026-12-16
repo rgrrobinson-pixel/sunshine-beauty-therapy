@@ -1,9 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Preview branch only: show the Retro Sunshine design as the home page
-  async rewrites() {
-    return { beforeFiles: [{ source: "/", destination: "/retro/index.html" }] };
-  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.ctfassets.net" },

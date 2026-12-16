@@ -17,7 +17,7 @@ function slugForTreatment(name: string): string | null {
 export default function Treatments({ treatments }: { treatments: Treatment[] }) {
   return (
     <section id="services" className="relative py-20 sm:py-28">
-      <div className="absolute inset-0" style={{ backgroundColor: "rgba(250, 248, 243, 1)" }} />
+      <div className="absolute inset-0 bg-cream-100" />
 
       <div className="relative max-w-content mx-auto px-6">
         <div className="max-w-2xl mx-auto text-center">
@@ -38,34 +38,34 @@ export default function Treatments({ treatments }: { treatments: Treatment[] }) 
             return (
               <div
                 key={t._id}
-                className="flex flex-col rounded-2xl bg-sage-600 border border-sage-500/50 p-6 shadow-md hover:shadow-lg transition-shadow duration-300"
+                className="flex flex-col bg-cream-50 border border-navy/25 border-t-[5px] border-t-sage-500 first:border-t-clay p-6 hover:shadow-[6px_7px_0_rgba(35,57,91,0.10)] transition-shadow duration-300"
               >
-                <p className="text-xs font-semibold tracking-wide uppercase text-gold">
+                <p className="text-xs font-extrabold tracking-wide uppercase text-sage-600">
                   {t.duration}
                   {t.tag ? ` · ${t.tag}` : ""}
                 </p>
-                <h3 className="font-display text-2xl mt-2 text-white">
+                <h3 className="font-display text-2xl mt-2 text-navy">
                   {t.name}
                 </h3>
-                <p className="mt-3 text-sm text-cream-100/80 flex-1 leading-relaxed">
+                <p className="mt-3 text-sm text-navy/85 flex-1 leading-relaxed">
                   {t.description}
                 </p>
                 <div className="mt-5 flex items-center justify-between gap-3">
-                  <span className="font-display text-xl text-white font-medium">
+                  <span className="font-sans font-extrabold text-xl text-navy">
                     {t.price}
                   </span>
                   <div className="flex gap-2">
                     {slug && (
                       <Link
                         href={`/treatments/${slug}`}
-                        className="bg-white/15 hover:bg-white/25 text-white py-2 px-4 text-xs font-semibold rounded-full tracking-wide transition-colors duration-200 border border-white/30"
+                        className="border border-navy text-navy hover:bg-navy hover:text-cream-100 py-2 px-4 text-xs font-extrabold rounded-[5px] tracking-wide transition-colors duration-200"
                       >
                         Details
                       </Link>
                     )}
                     <Link
                       href="/book"
-                      className="bg-white text-sage-700 hover:bg-cream-100 py-2 px-5 text-xs font-semibold rounded-full tracking-wide transition-colors duration-200"
+                      className="bg-clay text-white hover:bg-clay-dark py-2 px-5 text-xs font-extrabold rounded-[5px] tracking-wide transition-colors duration-200"
                     >
                       Book
                     </Link>

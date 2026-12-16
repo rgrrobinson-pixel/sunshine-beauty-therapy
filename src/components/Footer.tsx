@@ -15,7 +15,7 @@ export default function Footer({
   logoUrl: string;
 }) {
   return (
-    <footer className="bg-sage-900 text-cream-100/90">
+    <footer className="bg-navy text-cream-100/90">
       <div className="max-w-content mx-auto px-6 py-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="mt-4 text-sm text-cream-100/70 leading-relaxed">
