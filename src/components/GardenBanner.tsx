@@ -1,9 +1,7 @@
 import Image from "next/image";
 
-// Jane's own garden pool and fountain (from her original site).
-// TODO before BigCommerce is cancelled: save this photo into /public and change src to "/garden-pool.jpg".
-const GARDEN_POOL =
-  "https://cdn2.bigcommerce.com/server500/xclufcr/product_images/theme_images/pool_with_fountain_1653_x_900__43734.jpg";
+// Jane's own garden pool and fountain.
+const GARDEN_POOL = "/garden-pool.jpg";
 
 export default function GardenBanner() {
   return (
