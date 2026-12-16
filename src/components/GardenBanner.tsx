@@ -19,7 +19,7 @@ export default function GardenBanner() {
           />
         </div>
         <figcaption className="mt-3 text-sm font-bold text-sage-600">
-          A calm garden setting, a few steps from the treatment room
+          Jane’s garden on the Sunshine Coast
         </figcaption>
       </figure>
     </section>
