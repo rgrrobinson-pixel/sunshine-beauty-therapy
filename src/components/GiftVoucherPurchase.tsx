@@ -48,7 +48,7 @@ export default function GiftVoucherPurchase({
   if (successCode) {
     return (
       <div className="mt-8 rounded-2xl border border-[#c8d8c8] bg-[#f0f6f0] p-8 text-center">
-        <div className="text-[#4d7355] text-4xl mb-3">✓</div>
+        <div className="text-sage-600 text-4xl mb-3">✓</div>
         <p className="font-serif text-xl text-[#2c4234]">Voucher purchased successfully</p>
         <p className="mt-2 text-sm text-[#5a5850]">Your voucher code is</p>
         <p className="mt-2 font-mono text-2xl font-bold tracking-widest text-[#2c4234] bg-white border border-[#c8d8c8] rounded-xl px-6 py-3 inline-block">
@@ -68,7 +68,7 @@ export default function GiftVoucherPurchase({
     return (
       <button
         onClick={() => setOpen(true)}
-        className="mt-8 inline-flex items-center justify-center bg-[#4d7355] hover:bg-[#3d5e44] text-white font-semibold px-7 py-3 rounded-full transition-colors text-sm"
+        className="mt-8 inline-flex items-center justify-center bg-clay hover:bg-clay-dark text-white font-extrabold px-7 py-3 rounded-[5px] transition-colors text-sm"
       >
         Purchase a Gift Certificate
       </button>
@@ -76,27 +76,27 @@ export default function GiftVoucherPurchase({
   }
 
   return (
-    <div className="mt-4 rounded-2xl border border-[#e8e2d9] bg-white p-6 shadow-sm space-y-6">
+    <div className="mt-4 border border-navy/20 bg-cream-50 p-6 space-y-6">
 
       {/* Voucher type toggle */}
       <div>
         <p className="text-xs font-semibold uppercase tracking-widest text-[#8a8880] mb-2">Voucher type</p>
         <div className="flex gap-3 text-sm">
           <button
-            className={`rounded-full px-4 py-1.5 border font-medium transition-colors ${
+            className={`rounded-[5px] px-4 py-1.5 border font-medium transition-colors ${
               voucherType === "amount"
-                ? "bg-[#4d7355] text-white border-[#4d7355]"
-                : "border-[#ddd8ce] text-[#5a5850] hover:border-[#4d7355]"
+                ? "bg-navy text-cream-100 border-navy"
+                : "border-[#ddd8ce] text-[#5a5850] hover:border-navy"
             }`}
             onClick={() => setVoucherType("amount")}
           >
             Dollar value
           </button>
           <button
-            className={`rounded-full px-4 py-1.5 border font-medium transition-colors ${
+            className={`rounded-[5px] px-4 py-1.5 border font-medium transition-colors ${
               voucherType === "treatment"
-                ? "bg-[#4d7355] text-white border-[#4d7355]"
-                : "border-[#ddd8ce] text-[#5a5850] hover:border-[#4d7355]"
+                ? "bg-navy text-cream-100 border-navy"
+                : "border-[#ddd8ce] text-[#5a5850] hover:border-navy"
             }`}
             onClick={() => setVoucherType("treatment")}
           >
@@ -118,7 +118,7 @@ export default function GiftVoucherPurchase({
             step={5}
             value={amount}
             onChange={(e) => setAmount(Number(e.target.value))}
-            className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d7355]"
+            className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500"
           />
         </div>
       ) : (
@@ -129,7 +129,7 @@ export default function GiftVoucherPurchase({
           <select
             value={treatmentId}
             onChange={(e) => setTreatmentId(e.target.value)}
-            className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d7355]"
+            className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500"
           >
             {treatments.map((t) => (
               <option key={t._id} value={t._id}>
@@ -153,7 +153,7 @@ export default function GiftVoucherPurchase({
               type="text"
               value={purchaserFirstName}
               onChange={(e) => setPurchaserFirstName(e.target.value)}
-              className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d7355]"
+              className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500"
             />
           </div>
           <div>
@@ -162,7 +162,7 @@ export default function GiftVoucherPurchase({
               type="text"
               value={purchaserLastName}
               onChange={(e) => setPurchaserLastName(e.target.value)}
-              className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d7355]"
+              className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500"
             />
           </div>
           <div className="sm:col-span-2">
@@ -172,7 +172,7 @@ export default function GiftVoucherPurchase({
               value={purchaserEmail}
               onChange={(e) => setPurchaserEmail(e.target.value)}
               placeholder="You will always receive a copy of the voucher"
-              className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d7355]"
+              className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500"
             />
           </div>
         </div>
@@ -191,7 +191,7 @@ export default function GiftVoucherPurchase({
               type="text"
               value={recipientFirstName}
               onChange={(e) => setRecipientFirstName(e.target.value)}
-              className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d7355]"
+              className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500"
             />
           </div>
           <div>
@@ -200,7 +200,7 @@ export default function GiftVoucherPurchase({
               type="text"
               value={recipientLastName}
               onChange={(e) => setRecipientLastName(e.target.value)}
-              className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d7355]"
+              className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500"
             />
           </div>
         </div>
@@ -212,7 +212,7 @@ export default function GiftVoucherPurchase({
               type="checkbox"
               checked={sendToRecipient}
               onChange={(e) => setSendToRecipient(e.target.checked)}
-              className="mt-0.5 rounded border-[#ddd8ce] text-[#4d7355] focus:ring-[#4d7355]"
+              className="mt-0.5 rounded border-[#ddd8ce] text-sage-600 focus:ring-sage-500"
             />
             <span className="text-sm text-[#5a5850]">
               Send the voucher directly to the recipient&apos;s email
@@ -229,7 +229,7 @@ export default function GiftVoucherPurchase({
                 type="email"
                 value={recipientEmail}
                 onChange={(e) => setRecipientEmail(e.target.value)}
-                className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d7355]"
+                className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500"
               />
             </div>
           )}
@@ -249,7 +249,7 @@ export default function GiftVoucherPurchase({
           onChange={(e) => setMessage(e.target.value)}
           rows={3}
           placeholder="Add a heartfelt note to appear on the voucher…"
-          className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d7355]"
+          className="w-full rounded-lg border border-[#ddd8ce] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500"
         />
       </div>
 

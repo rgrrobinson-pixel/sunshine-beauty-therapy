@@ -65,11 +65,11 @@ export default function Skincare({
           <div className="text-center">
             <p className="eyebrow">Find Your Skin Type</p>
             <h3
-              className="mt-2 text-[#2c4234]"
+              className="mt-2 text-navy"
               style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
+                fontFamily: "var(--font-display), Georgia, serif",
                 fontSize: "clamp(1.5rem, 3vw, 2rem)",
-                fontWeight: 700,
+                fontWeight: 400,
               }}
             >
               Personalised routines for every skin
@@ -83,16 +83,16 @@ export default function Skincare({
           {skinTypes.map((skin) => (
             <div
               key={skin._id}
-              className="bg-white rounded-2xl border border-[#e8e2d9] overflow-hidden"
+              className="bg-cream-50 border border-navy/20 overflow-hidden"
             >
               {/* Skin type header */}
-              <div className="bg-[#f0ece6] px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="bg-peach/50 px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <h4
-                  className="text-[#2c4234]"
+                  className="text-navy"
                   style={{
-                    fontFamily: "'Playfair Display', Georgia, serif",
+                    fontFamily: "var(--font-display), Georgia, serif",
                     fontSize: "1.3rem",
-                    fontWeight: 700,
+                    fontWeight: 400,
                   }}
                 >
                   {skin.heading}
@@ -102,7 +102,7 @@ export default function Skincare({
                     href={skin.dailyRoutinePdf}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#4d7355] hover:bg-[#3d5e44] text-white text-xs font-semibold px-5 py-2.5 rounded-[5px] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-2 bg-clay hover:bg-clay-dark text-white text-xs font-semibold px-5 py-2.5 rounded-[5px] transition-colors whitespace-nowrap"
                   >
                     Daily Routine ↓
                   </a>
@@ -117,14 +117,14 @@ export default function Skincare({
               {/* Product grid */}
               {skin.products && skin.products.length > 0 && (
                 <div className="px-8 py-6">
-                  <p className="text-xs font-semibold tracking-widest uppercase text-[#4d7355] mb-5">
+                  <p className="text-xs font-semibold tracking-widest uppercase text-sage-600 mb-5">
                     Recommended Products
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                     {skin.products.map((product) => (
                       <div
                         key={product._key}
-                        className="flex flex-col bg-[#faf8f5] rounded-xl border border-[#e8e2d9] overflow-hidden"
+                        className="flex flex-col bg-cream-50 rounded-[5px] border border-[#e8e2d9] overflow-hidden"
                       >
                         {product.imageUrl && (
                           <div className="relative aspect-square bg-white">
@@ -137,7 +137,7 @@ export default function Skincare({
                           </div>
                         )}
                         <div className="p-3 flex-1 flex flex-col">
-                          <p className="text-xs font-semibold text-[#2c4234] leading-snug">
+                          <p className="text-xs font-semibold text-navy leading-snug">
                             {product.name}
                           </p>
                           {product.size && (
@@ -149,7 +149,7 @@ export default function Skincare({
                             </p>
                           )}
                           <div className="mt-3 pt-2 border-t border-[#f0ece6] flex items-center justify-between">
-                            <span className="text-sm font-bold text-[#2c4234]">{product.price}</span>
+                            <span className="text-sm font-bold text-navy">{product.price}</span>
                             <span className="text-xs text-[#8a8880] italic">In-salon only</span>
                           </div>
                         </div>
