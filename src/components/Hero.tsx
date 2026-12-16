@@ -36,7 +36,7 @@ export default function Hero({
 
         {/* Copy panel: sits on the photo on larger screens, below it on phones */}
         <div className="relative z-10 md:absolute md:inset-0 md:flex md:items-end md:justify-start md:px-10 md:pb-12 lg:px-16">
-          <div className="bg-cream-50 md:bg-cream-50/95 md:backdrop-blur-sm md:rounded-2xl md:shadow-2xl md:max-w-[460px] px-7 py-9 md:px-10 md:py-10 text-center md:text-left border-b border-sage-100 md:border md:border-white/60">
+          <div className="bg-cream-50 md:bg-cream-50/95 md:backdrop-blur-sm md:rounded-2xl md:shadow-2xl md:max-w-[520px] px-7 py-9 md:px-10 md:py-10 text-center md:text-left border-b border-sage-100 md:border md:border-white/60">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">
               Sunshine Coast · Private home salon
             </p>
@@ -60,10 +60,10 @@ export default function Hero({
             <div className="mx-auto md:mx-0 mt-5 h-px w-16 bg-sage-200" />
             <p className="mt-5 text-base leading-relaxed text-ink/80">{subtext}</p>
             <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-              <Link href="/book" className="btn-primary">
+              <Link href="/book" className="btn-primary whitespace-nowrap">
                 Book Your Treatment
               </Link>
-              <a href="#services" className="btn-outline">
+              <a href="#services" className="btn-outline whitespace-nowrap">
                 Explore Treatments
               </a>
             </div>
