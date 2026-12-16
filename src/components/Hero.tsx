@@ -22,74 +22,51 @@ export default function Hero({
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap');
       `}</style>
 
-      <div className="relative w-full overflow-hidden" style={{ height: "92vh", minHeight: "660px" }}>
-        <Image
-          src="/hero-bg.jpg"
-          alt="Serene spa garden sanctuary with water feature"
-          fill
-          priority
-          className="object-cover object-top"
-          style={{ filter: "brightness(1.25) saturate(1.1)" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-transparent" />
+      <div className="relative w-full md:h-[88vh] md:min-h-[620px]">
+        {/* Photo: Jane's copper dolphin fountain, shown clean with no text over it */}
+        <div className="relative h-[52vh] min-h-[320px] w-full md:absolute md:inset-0 md:h-full">
+          <Image
+            src="/hero-bg.jpg"
+            alt="Copper dolphin fountain in the garden at Sunshine Beauty Therapy"
+            fill
+            priority
+            className="object-cover object-center"
+          />
+        </div>
 
-        <div className="relative z-10 flex h-full flex-col px-6 text-center text-white">
-
-          {/* Text block — upper 55% */}
-          <div className="flex flex-col items-center justify-center px-6 text-center" style={{ flex: "0 0 50%" }}>
+        {/* Copy panel: sits on the photo on larger screens, below it on phones */}
+        <div className="relative z-10 md:absolute md:inset-0 md:flex md:items-end md:justify-start md:px-10 md:pb-12 lg:px-16">
+          <div className="bg-cream-50 md:bg-cream-50/95 md:backdrop-blur-sm md:rounded-2xl md:shadow-2xl md:max-w-[460px] px-7 py-9 md:px-10 md:py-10 text-center md:text-left border-b border-sage-100 md:border md:border-white/60">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">
+              Sunshine Coast · Private home salon
+            </p>
             <h1
-              className="text-white"
+              className="mt-3 text-sage-800"
               style={{
                 fontFamily: "'Playfair Display', Georgia, serif",
-                fontSize: "clamp(2.8rem, 6vw, 4.4rem)",
-                fontWeight: 800,
+                fontSize: "clamp(2.2rem, 4vw, 3.1rem)",
+                fontWeight: 700,
                 lineHeight: 1.1,
-                textShadow: "0 4px 20px rgba(0,0,0,0.95), 0 2px 8px rgba(0,0,0,0.9)",
               }}
             >
               Sunshine Beauty Therapy
             </h1>
-
-            {/* Subtitle — plain (not italic) */}
             <p
-              className="mt-8 text-white"
-              style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
-                fontSize: "clamp(2rem, 4vw, 3rem)",
-                fontWeight: 700,
-                fontStyle: "normal",
-                lineHeight: 1.2,
-                textShadow: "0 3px 16px rgba(0,0,0,0.95), 0 2px 6px rgba(0,0,0,0.9)",
-                color: "#fdfcf9",
-              }}
+              className="mt-3 text-gold"
+              style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.35rem", fontWeight: 700 }}
             >
               Certified Organic Skincare
             </p>
-
-            <p
-              className="mt-8 max-w-xl text-base sm:text-lg font-semibold text-white"
-              style={{ textShadow: "0 2px 10px rgba(0,0,0,0.95), 0 1px 4px rgba(0,0,0,0.9)" }}
-            >
-              {subtext}
-            </p>
-          </div>
-
-          {/* Buttons — lower 45%, pinned to very bottom */}
-          <div className="flex flex-col items-center justify-end gap-4 pb-6" style={{ flex: "0 0 50%" }}>
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="mx-auto md:mx-0 mt-5 h-px w-16 bg-sage-200" />
+            <p className="mt-5 text-base leading-relaxed text-ink/80">{subtext}</p>
+            <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
               <Link href="/book" className="btn-primary">
                 Book Your Treatment
               </Link>
-              <a href="#services" className="btn-light">
+              <a href="#services" className="btn-outline">
                 Explore Treatments
               </a>
             </div>
-            <p
-              className="text-sm tracking-wide font-semibold text-white"
-              style={{ textShadow: "0 1px 6px rgba(0,0,0,0.9)" }}
-            >
-              ✦ 100% Organic ✦ Private &amp; One-on-One ✦ Money-Back Guarantee
-            </p>
           </div>
         </div>
       </div>
