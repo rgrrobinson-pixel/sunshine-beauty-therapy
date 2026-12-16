@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Treatments from "@/components/Treatments";
+import GardenBanner from "@/components/GardenBanner";
 import Skincare from "@/components/Skincare";
 import Testimonials from "@/components/Testimonials";
 import GiftVouchers from "@/components/GiftVouchers";
@@ -54,6 +55,7 @@ export default async function Home() {
           portraitSize={settings.portraitSize}
         />
         <Treatments treatments={treatments} />
+        <GardenBanner />
         <Skincare products={featuredProducts} skinTypes={skinTypes} />
         <Testimonials
           testimonials={testimonials}
