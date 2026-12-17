@@ -18,7 +18,7 @@ export const giftVoucher = defineType({
     defineField({ name: 'recipientLastName', title: 'Recipient last name', type: 'string' }),
     defineField({ name: 'recipientEmail', title: 'Recipient email', type: 'string' }),
     defineField({ name: 'message', title: 'Personal message', type: 'text' }),
-    defineField({ name: 'status', title: 'Status', type: 'string', options: { list: ['unredeemed', 'redeemed', 'expired'] } }),
+    defineField({ name: 'status', title: 'Status', type: 'string', options: { list: ['unredeemed', 'redeemed', 'expired', 'cancelled'] } }),
     defineField({ name: 'purchasedAt', title: 'Purchased at', type: 'datetime' }),
     defineField({ name: 'expiresAt', title: 'Expiry date', type: 'date' }),
     defineField({ name: 'stripePaymentIntentId', title: 'Stripe payment intent ID', type: 'string' }),
