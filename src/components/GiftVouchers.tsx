@@ -1,7 +1,7 @@
 import Image from "next/image";
 import GiftVoucherPurchase from "./GiftVoucherPurchase";
 
-type Treatment = { _id: string; name: string; price: string };
+type Treatment = { _id: string; name: string; price: string; duration?: string; description?: string };
 
 export default function GiftVouchers({
   treatments,

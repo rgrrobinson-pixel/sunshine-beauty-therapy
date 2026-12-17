@@ -21,8 +21,8 @@ export const giftVoucher = defineType({
     defineField({ name: 'status', title: 'Status', type: 'string', options: { list: ['unredeemed', 'redeemed', 'expired'] } }),
     defineField({ name: 'purchasedAt', title: 'Purchased at', type: 'datetime' }),
     defineField({ name: 'expiresAt', title: 'Expiry date', type: 'date' }),
-    defineField({ name: 'paypalOrderId', title: 'PayPal order ID', type: 'string' }),
-    defineField({ name: 'paypalCaptureId', title: 'PayPal capture ID', type: 'string' }),
+    defineField({ name: 'stripePaymentIntentId', title: 'Stripe payment intent ID', type: 'string' }),
+    defineField({ name: 'stripeChargeId', title: 'Stripe charge ID', type: 'string' }),
   ],
   orderings: [{ name: 'purchasedAtDesc', title: 'Purchase date (newest first)', by: [{ field: 'purchasedAt', direction: 'desc' }] }],
 });

@@ -10,7 +10,8 @@ export const order = defineType({
     defineField({ name: 'customerEmail', title: 'Customer email', type: 'string' }),
     defineField({ name: 'amount', title: 'Amount ($)', type: 'number' }),
     defineField({ name: 'status', title: 'Status', type: 'string', options: { list: ['pending', 'completed', 'refunded'] } }),
-    defineField({ name: 'paypalOrderId', title: 'PayPal order ID', type: 'string' }),
+    defineField({ name: 'stripePaymentIntentId', title: 'Stripe payment intent ID', type: 'string' }),
+    defineField({ name: 'voucherValidityMonths', title: 'Voucher validity (months)', type: 'number' }),
     defineField({ name: 'createdAt', title: 'Created at', type: 'datetime' }),
   ],
 });

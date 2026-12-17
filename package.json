@@ -11,13 +11,16 @@
   "dependencies": {
     "@paypal/react-paypal-js": "^8.7.0",
     "@sanity/vision": "^3",
+    "@stripe/react-stripe-js": "^6.10.0",
+    "@stripe/stripe-js": "^9.16.0",
     "next": "14.2.5",
     "next-sanity": "^9",
     "react": "18.3.1",
     "react-dom": "18.3.1",
-    "react-is": "^18",
+    "react-is": "^19.2.8",
     "sanity": "^3",
-    "styled-components": "^6"
+    "stripe": "^22.6.2",
+    "styled-components": "^6.5.3"
   },
   "devDependencies": {
     "@types/node": "20.14.2",

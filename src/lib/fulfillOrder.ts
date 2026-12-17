@@ -1,6 +1,13 @@
 import { writeClient } from "@/lib/sanityWriteClient";
 import { generateVoucherCode } from "@/lib/voucherCode";
 import { sendVoucherEmail } from "@/lib/email";
+import Stripe from "stripe";
+
+function getStripe() {
+  const key = (process.env.STRIPE_SECRET_KEY ?? "").trim();
+  if (!key) throw new Error("STRIPE_SECRET_KEY is not configured");
+  return new Stripe(key);
+}
 
 /**
  * Marks a Sanity order as completed, issues a gift voucher (if applicable),
@@ -9,7 +16,7 @@ import { sendVoucherEmail } from "@/lib/email";
  * Idempotent: safe to call twice for the same order (e.g. once from the
  * client-side capture request and once from the PayPal webhook racing it).
  */
-export async function fulfillOrder(sanityOrderId: string, paypalCaptureId: string, billingAddress?: string) {
+export async function fulfillOrder(sanityOrderId: string, stripePaymentIntentId: string, billingAddress?: string) {
   const order = await writeClient.fetch(
     `*[_type == "order" && _id == $id][0]`,
     { id: sanityOrderId }
@@ -25,8 +32,20 @@ export async function fulfillOrder(sanityOrderId: string, paypalCaptureId: strin
       );
       return { order, code: existingVoucher?.code };
     }
-    // Already-completed treatment order with no voucher involved.
     return { order, code: undefined };
+  }
+
+  // Retrieve charge ID from Stripe for the payment intent
+  let stripeChargeId: string | undefined;
+  try {
+    const stripe = getStripe();
+    const paymentIntent = await stripe.paymentIntents.retrieve(stripePaymentIntentId, {
+      expand: ["latest_charge"],
+    });
+    const charge = paymentIntent.latest_charge as Stripe.Charge | null;
+    stripeChargeId = charge?.id ?? undefined;
+  } catch (e) {
+    console.error("Could not retrieve Stripe charge ID:", e);
   }
 
   let code: string | undefined;
@@ -42,7 +61,14 @@ export async function fulfillOrder(sanityOrderId: string, paypalCaptureId: strin
 
     code = `SBT-${nextSequenceNumber}`;
     const expires = new Date();
-    expires.setFullYear(expires.getFullYear() + 3); // 3-year expiry, typical for gift vouchers
+    const validityMonths = order.voucherValidityMonths;
+    if (validityMonths) {
+      // Custom validity set on the treatment (e.g. 12 months for sale treatments)
+      expires.setMonth(expires.getMonth() + validityMonths);
+    } else {
+      // Standard 3-year expiry
+      expires.setFullYear(expires.getFullYear() + 3);
+    }
 
     const voucherDoc = await writeClient.create({
       _type: "giftVoucher",
@@ -62,8 +88,8 @@ export async function fulfillOrder(sanityOrderId: string, paypalCaptureId: strin
       treatmentDescription: order.treatmentDescription ?? undefined,
       treatmentDuration: order.treatmentDuration ?? undefined,
       status: "unredeemed",
-      paypalOrderId: order.paypalOrderId,
-      paypalCaptureId,
+      stripePaymentIntentId,
+      stripeChargeId: stripeChargeId ?? undefined,
       purchasedAt: new Date().toISOString(),
       expiresAt: expires.toISOString().slice(0, 10),
     });
@@ -72,7 +98,7 @@ export async function fulfillOrder(sanityOrderId: string, paypalCaptureId: strin
       .patch(sanityOrderId)
       .set({
         status: "completed",
-        paypalCaptureId,
+        stripePaymentIntentId,
         billingAddress: billingAddress ?? undefined,
         giftVoucher: { _type: "reference", _ref: voucherDoc._id },
       })
@@ -81,8 +107,8 @@ export async function fulfillOrder(sanityOrderId: string, paypalCaptureId: strin
     await writeClient
       .patch(sanityOrderId)
       .set({ 
-        status: "completed", 
-        paypalCaptureId,
+        status: "completed",
+        stripePaymentIntentId,
         billingAddress: billingAddress ?? undefined,
       })
       .commit();
