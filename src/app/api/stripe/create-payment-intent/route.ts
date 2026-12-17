@@ -56,8 +56,8 @@ export async function POST(req: NextRequest) {
       itemName = `Gift Voucher — ${treatment.name}`;
     }
 
-    if (!resolvedAmount || resolvedAmount < 1) {
-      return NextResponse.json({ error: "Amount must be at least $1." }, { status: 400 });
+    if (!resolvedAmount || resolvedAmount < 20) {
+      return NextResponse.json({ error: "Amount must be at least $20." }, { status: 400 });
     }
 
     // Create a pending order in Sanity first
