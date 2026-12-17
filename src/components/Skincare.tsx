@@ -67,7 +67,7 @@ export default function Skincare({
             <h3
               className="mt-2 text-[#2c4234]"
               style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
+                fontFamily: "var(--font-playfair), Georgia, serif",
                 fontSize: "clamp(1.5rem, 3vw, 2rem)",
                 fontWeight: 700,
               }}
@@ -90,7 +90,7 @@ export default function Skincare({
                 <h4
                   className="text-[#2c4234]"
                   style={{
-                    fontFamily: "'Playfair Display', Georgia, serif",
+                    fontFamily: "var(--font-playfair), Georgia, serif",
                     fontSize: "1.3rem",
                     fontWeight: 700,
                   }}

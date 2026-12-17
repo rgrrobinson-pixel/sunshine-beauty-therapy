@@ -18,9 +18,6 @@ export default function Hero({
 }) {
   return (
     <section className="relative">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&display=swap');
-      `}</style>
 
       <div className="relative w-full overflow-hidden" style={{ height: "92vh", minHeight: "660px" }}>
         <Image
@@ -40,7 +37,7 @@ export default function Hero({
             <h1
               className="text-white"
               style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
+                fontFamily: "var(--font-playfair), Georgia, serif",
                 fontSize: "clamp(2.8rem, 6vw, 4.4rem)",
                 fontWeight: 800,
                 lineHeight: 1.1,
@@ -54,7 +51,7 @@ export default function Hero({
             <p
               className="mt-8 text-white"
               style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
+                fontFamily: "var(--font-playfair), Georgia, serif",
                 fontSize: "clamp(2rem, 4vw, 3rem)",
                 fontWeight: 700,
                 fontStyle: "normal",

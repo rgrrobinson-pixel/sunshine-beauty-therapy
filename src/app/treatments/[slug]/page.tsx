@@ -73,7 +73,7 @@ export default async function TreatmentPage({
           <h1
             className="text-[#2c4234]"
             style={{
-              fontFamily: "'Playfair Display', Georgia, serif",
+              fontFamily: "var(--font-playfair), Georgia, serif",
               fontSize: "clamp(2rem, 5vw, 3.2rem)",
               fontWeight: 800,
               lineHeight: 1.15,
@@ -99,7 +99,7 @@ export default async function TreatmentPage({
         <div className="bg-white rounded-2xl border border-[#e8e2d9] p-8 mb-6">
           <h2
             className="text-[#2c4234] mb-4"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.4rem", fontWeight: 700 }}
+            style={{ fontFamily: "var(--font-playfair), Georgia, serif", fontSize: "1.4rem", fontWeight: 700 }}
           >
             About this treatment
           </h2>
@@ -111,7 +111,7 @@ export default async function TreatmentPage({
           <div className="bg-white rounded-2xl border border-[#e8e2d9] p-8 mb-6">
             <h2
               className="text-[#2c4234] mb-5"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.4rem", fontWeight: 700 }}
+              style={{ fontFamily: "var(--font-playfair), Georgia, serif", fontSize: "1.4rem", fontWeight: 700 }}
             >
               What&apos;s included
             </h2>
@@ -143,7 +143,7 @@ export default async function TreatmentPage({
             <div>
               <p className="text-[#c8d8c8] text-sm uppercase tracking-widest mb-1">Treatment price</p>
               <p
-                style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "2.8rem", fontWeight: 800, lineHeight: 1 }}
+                style={{ fontFamily: "var(--font-playfair), Georgia, serif", fontSize: "2.8rem", fontWeight: 800, lineHeight: 1 }}
               >
                 {local.price}
               </p>
@@ -184,7 +184,7 @@ export default async function TreatmentPage({
             <p className="text-xs font-semibold tracking-widest uppercase text-[#c49a3a] mb-1">Give the gift of wellness</p>
             <h2
               className="text-[#2c4234]"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.6rem", fontWeight: 700 }}
+              style={{ fontFamily: "var(--font-playfair), Georgia, serif", fontSize: "1.6rem", fontWeight: 700 }}
             >
               Buy a {local.name} Gift Voucher
             </h2>
